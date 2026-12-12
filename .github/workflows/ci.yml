@@ -21,6 +21,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
       - name: Run tests
+        env:
+          PYTHONPATH: .
         run: pytest
 
   frontend:
@@ -33,7 +35,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
       - name: Install dependencies
         run: npm install
       - name: Lint
