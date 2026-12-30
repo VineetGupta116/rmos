@@ -1,0 +1,164 @@
+schema_version: "1.0"
+baseline:
+  id: CIB-001
+  version: "0.1.0"
+  status: "DRAFT"
+  created: "2026-12-30"
+  integration_gate: "CLOSED"
+  runtime_target: "VineetGupta116/rmos"
+  state_owner: "RMOS"
+
+components:
+  prompt_compiler:
+    role: "Natural-language intent compilation into validated, provenance-bearing, model-agnostic Intent IR"
+    canonical_repository: "https://github.com/VineetGupta116/prompt-compiler"
+    authoritative_source:
+      path: "reference/architecture-baseline.md"
+      ref: "main"
+      blob_sha: "f9213c4d167887a81985bd485a1f4cb164e5c551"
+    normative_sources:
+      - path: "spec/00-terminology.md"
+        blob_sha: "522e1a8c42950540975fa51c1dbcbfb22d7e34f7"
+        status: "STUB"
+      - path: "spec/01-constitution.md"
+        blob_sha: "94e92b1a207de438c0f8447a54706377d0da5518"
+        status: "STUB"
+      - path: "spec/02-ir.md"
+        blob_sha: "c43131352f59f31eff7f7356c06cd3bdc1d4fbd9"
+        status: "STUB"
+      - path: "spec/03-pass-contracts.md"
+        blob_sha: "a9e19db8ce7dfc738be46511b2c142c891fba5bf"
+        status: "STUB"
+      - path: "spec/04-rule-engine.md"
+        blob_sha: "b7b504934de24b67891957afd1265e9bab2e1d2d"
+        status: "STUB"
+    conformance:
+      path: "tests/conformance/"
+      observed: "Only .gitkeep; no executable conformance tests found"
+    implementation_status: "NOT_IMPLEMENTED_IN_CANONICAL_REPOSITORY"
+    authority_status: "ARCHITECTURE_AUTHORITY_ONLY"
+    confidence: "HIGH"
+    integration_use: "Design source only; do not call as a deployed compiler"
+    blockers:
+      - "Complete normative Spec 0-4"
+      - "Publish versioned Intent IR schema"
+      - "Implement compiler and golden conformance suite"
+
+  pal:
+    role: "Trigger and pre-execution policy: capability, permission, approval"
+    canonical_repository: null
+    executable_source:
+      location: "Project Library"
+      filename: "pal.mjs"
+      version_in_source: "0.2"
+      sha256: "5b06cd15e9b9d64e62307872941a8b9a152cc4841f9e5b0c8e87a18dd339e506"
+      status: "RETRIEVED_AND_SYNTAX_CHECKED_2026-12-30"
+    conflicting_design_record:
+      filename: "README(5).md"
+      declared_version: "0.9"
+      matching_executable_source_found: false
+    validation_record:
+      filename: "PAL_v0.2_Independent_Validation_2026-10-09.md"
+      reported_checks: "8/8 targeted checks"
+      independently_reproduced_in_this_baseline: false
+    current_turn_observations:
+      - "node --check passed"
+      - "manual, scheduled and event CLI paths returned PROMOTED"
+      - "missing record and unsupported trigger returned BLOCKED"
+      - "scheduled CLI path uses a fixed 2026-10-08 timestamp and does not invoke Scheduling.create"
+      - "demo Integration is in-memory and hard-coded"
+      - "StateStore is in-memory"
+      - "Approval consumes an explicit decision; no approval UI or identity provider"
+    authority_status: "NO_CANONICAL_RELEASE_ESTABLISHED"
+    confidence: "HIGH"
+    integration_use: "Reference only; reimplement accepted policy contract after version reconciliation"
+    blockers:
+      - "Locate and hash PAL v0.9 source bundle or formally designate v0.2 as historical"
+      - "Recover original tests and fixtures"
+      - "Define authenticated actor and approval binding contract"
+      - "Add replay, expiry and policy-version tests"
+
+  clos:
+    role: "Bounded action verification, durable recovery and fail-closed completion reference"
+    canonical_repository: null
+    reference_source:
+      filename: "closed_loop_os_v0_1_bundle.zip"
+      version: "0.1"
+      location: "Project Library; bundle previously materialized and executed"
+      sha256: "51d802ad2da0f8e7d8c6b8a219a76a8d1a590b2e09f800365ea47910d29d82d1"
+      source_currently_retrieved: false
+    documentation:
+      filename: "README_closed_loop_os_v0_1.md"
+      status: "RETRIEVED"
+    historical_validation:
+      command: "node closed_loop_os_v0_1.mjs --self-test"
+      result: "3/3 PASS"
+      date: "2026-10-24"
+      rerun_in_current_turn: false
+    authority_status: "REFERENCE_IMPLEMENTATION_ONLY"
+    confidence: "HIGH_FOR_DOCUMENTED_SCOPE"
+    integration_use: "Port verification and recovery invariants into RMOS; do not create parallel production state store"
+    blockers:
+      - "Re-materialize exact bundle and reproduce 3/3 tests before source promotion"
+      - "Add crash-window, tamper, corruption, concurrency and duplicate-side-effect tests"
+      - "Define independent verifier and durable receipt contract"
+
+  rmos:
+    role: "Execution API, durable task lifecycle, concurrency control, audit event and verification receipt owner"
+    canonical_repository: "https://github.com/VineetGupta116/rmos"
+    default_branch:
+      ref: "main"
+      status: "SCAFFOLD"
+      main_entry_blob_sha: "4caf410ff25a102d75b68bfe532785d1037bf271"
+      api_router_blob_sha: "141840585903241410580ee5c081c45879a86507"
+    execution_slice:
+      pull_request: "https://github.com/VineetGupta116/rmos/pull/3"
+      branch: "feat/verified-execution-slice"
+      status: "OPEN_UNMERGED"
+      files:
+        router_blob_sha: "9096b30abaa61a838cb10c5c007d6ffc0f2b9f17"
+        service_blob_sha: "4c126816dbba6f9d199754b3b91aa6d47695cbb7"
+        schemas_blob_sha: "8d44d53973c6d2e5f3b1ac02fa422ce80f8883aa"
+        tests_blob_sha: "b8a721aa950dc73b5d8ff74271cde20b0bc29fdb"
+        migration_blob_sha: "ada40772c091e3c605a557489e29bfa110c72057"
+        ci_blob_sha: "01a79377de0a5acaed7201076d92723ef31f5767"
+    observed_capabilities:
+      - "Bearer token guard"
+      - "Task create/read/execute endpoints"
+      - "Allowlisted uppercase_text action"
+      - "Deterministic output verification"
+      - "Supabase PostgREST persistence adapter"
+      - "SQL table migration with RLS enabled and service_role grant"
+    known_gaps:
+      - "GET queued status and PATCH running are separate; claim is not atomic"
+      - "No idempotency key"
+      - "No execution lease or attempt counter"
+      - "No durable append-only task event ledger"
+      - "No persisted approval record or payload-digest binding"
+      - "No API-level concurrency or database integration tests"
+      - "Task status has only queued/running/succeeded/failed"
+      - "Single static bearer token is not actor-level identity/RBAC"
+    authority_status: "TARGET_RUNTIME; EXECUTION_SLICE_NOT_MERGED"
+    confidence: "HIGH_FOR_INSPECTED_BRANCH_SNAPSHOT"
+    integration_use: "Only runtime/state owner after execution hardening and gates pass"
+    blockers:
+      - "Fix atomic claim"
+      - "Add idempotency and crash recovery"
+      - "Persist approval, event and verification receipts"
+      - "Test API, DB, RLS, secrets and concurrent execution"
+
+global_invariants:
+  - id: "STATE-001"
+    rule: "RMOS database is the sole durable authority for task lifecycle state."
+  - id: "AUTH-001"
+    rule: "No execution without a validated immutable task specification and explicit policy authorization."
+  - id: "APPROVAL-001"
+    rule: "Approval must be attributable, unexpired and bound to the exact action and payload digest."
+  - id: "EXEC-001"
+    rule: "A task may be atomically claimed by at most one worker/attempt."
+  - id: "VERIFY-001"
+    rule: "Succeeded requires independently read-back verified output and a durable verification receipt."
+  - id: "AUDIT-001"
+    rule: "State transitions and side-effect receipts are append-only and durable."
+  - id: "RECOVERY-001"
+    rule: "Restart/retry must not silently duplicate a non-idempotent side effect."
